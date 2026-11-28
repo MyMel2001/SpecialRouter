@@ -48,4 +48,4 @@ Point your AI client to:
 
 ## Performance Note
 
-The router performs a "pre-flight" call to the Chooser model, which is a **jev-compatible decider** endpoint (OpenAI-compatible, e.g. via an Ollama instance). It sends the current query along with the recent conversation history as `context` and the list of specialist topics as `criteria`, and reads the `best_model` choice from the structured response — no free-text parsing required. The context is capped to the most recent messages to keep the call fast. For optimal performance, use a fast/lightweight model for the Chooser (e.g. GPT-4o-mini or a local small model).
+The router performs a "pre-flight" call to the Chooser model, which is a **jev-compatible decider** endpoint (OpenAI-compatible, e.g. via an Ollama instance). It sends the current query along with the recent conversation history as `context` and the list of specialist topics as `criteria`, and reads the `best_model` choice from the structured response — no free-text parsing required. The context is capped to the most recent messages to keep the call fast. For optimal performance, use a fast/lightweight model jev-like model for the Chooser.
