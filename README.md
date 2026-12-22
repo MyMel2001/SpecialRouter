@@ -12,7 +12,9 @@ A high-performance Node.js/Express-based intelligent router for LLM requests. Th
 ## Features
 
 - **OpenAI Compatible**: Seamlessly integrates with any frontend or tool that supports OpenAI endpoints.
-- **Multimodal Support**: Forwards images and other content blocks without modification.
+- **Image Input**: Forwards images to the selected model unmodified. The chooser only sees an `[image]` marker, not the image data.
+- **Tool Calling**: Forwards `tools`, `tool_choice`, `tool_calls` and tool results, streaming or not. During a tool loop, routing stays based on the latest user message.
+- **Capability-Aware Routing**: Models can be marked as unable to handle images or tools, so they are not chosen for those requests.
 - **Zero Timeouts**: Configured for long-running reasoning tasks and deep streams.
 - **Dynamic Specialists**: Easily add or remove specialists via environment variables.
 
@@ -30,6 +32,7 @@ cp .env.example .env
 - `CHOOSER_MODEL_...`: Configuration for the model that performs the routing logic.
 - `SPECIALIST_{N}_...`: Define your specialists. Each needs a `TOPIC`, `MODEL_ENDPOINT`, `MODEL_NAME`, and `MODEL_API_KEY`.
 - `FALLBACK_MODEL_...`: The "other" model used if the router cannot determine a specific specialist.
+- `SPECIALIST_{N}_SUPPORTS_VISION` / `SPECIALIST_{N}_SUPPORTS_TOOLS`: Optional. Set to `false` to skip that specialist for requests containing images or using tools. `FALLBACK_MODEL_SUPPORTS_VISION` / `_TOOLS` work the same way; if the fallback is ruled out, the first capable specialist is used.
 
 ## Installation
 
